@@ -7,6 +7,12 @@
 #
 # By default, ports are bound to 127.0.0.1 (localhost only).
 # For development, uncomment the source mounts and monitoring services below.
+#
+# Fork note (bartekburaczewski/honcho, `deploy` branch): the api service's
+# host port was changed from a hardcoded 8000 to ${HONCHO_API_PORT:-8001}
+# because 8000 is already taken by Coolify's own dashboard on this host.
+# Internal container port stays 8000 (unaffected - only the host-side
+# publish changed). See DEPLOY.md.
 
 services:
   api:
@@ -20,7 +26,7 @@ services:
       redis:
         condition: service_healthy
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:${HONCHO_API_PORT:-8001}:8000"
     healthcheck:
       test:
         [
